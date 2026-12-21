@@ -123,6 +123,8 @@ function clean(markdown) {
   return markdown
     .slice(Math.max(start, 0))
     .replace(/^---\s*$/gm, "")
+    // Folding tags are for GitHub only, the site shows everything
+    .replace(/^[ \t]*<(details|summary)\b.*$|^[ \t]*<\/details>[ \t]*$/gm, "")
     .replace(/^# (.+ Command)\s*$/gm, "## $1")
     .replace(/^## License\s*$/gm, "# License");
 }
@@ -555,7 +557,11 @@ async function load() {
   try {
     const response = await fetch(README, { cache: "no-cache" });
     if (!response.ok) throw new Error(response.status);
-    content.innerHTML = marked.parse(clean(await response.text()));
+    const text = await response.text();
+    // Version shown next to the title (from the README)
+    const version = text.match(/Current version:\s*\*\*([\w.]+)\*\*/);
+    if (version) document.querySelector(".brand span").textContent = `Jarvis documentation ${version[1]}`;
+    content.innerHTML = marked.parse(clean(text));
   } catch (error) {
     content.innerHTML = `<p>Could not load the documentation. <a href="${REPO}#readme">Read it on GitHub</a>.</p>`;
     return;
