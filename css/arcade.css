@@ -1,0 +1,195 @@
+/* Scene: arcade — la boîte de jeu, dans la direction artistique du jeu
+   Palette Pyxel du jeu : ciel #7696DE · herbe #19959C/#70C6A9 · brique #8B4852 · rose #FF9798 · prune #7E2072 · nuit #2B335F · or #E9C35B · fuchsia #D4186C
+   Les décors viennent des vraies tuiles du jeu (assets/img/ndc/). */
+
+.ar {
+  --sky: #7696DE; --nuit: #2B335F; --brique: #8B4852; --rose: #FF9798; --prune: #7E2072; --fuchsia: #D4186C;
+  --or: #E9C35B; --orange: #D38441; --menthe: #70C6A9; --herbe: #19959C; --noir: #000;
+  --px: 4;                                   /* taille d'un pixel du jeu à l'écran */
+  --ground: calc(56px * var(--px));          /* hauteur de la bande d'herbe et de terre */
+  --ndc: url("../assets/img/ndc/");
+  position: relative; min-height: 100svh; display: grid; align-content: start; gap: clamp(28px, 5vw, 56px); overflow: hidden;
+  padding: calc(var(--nav-h) + 26px) var(--pad) calc(var(--ground) + 12px);
+  font-family: "Pixelify Sans", ui-monospace, monospace; font-size: 1.12rem; color: var(--noir);
+  background: var(--sky); image-rendering: pixelated;
+}
+/* sol : herbe, cactus et champignons du jeu, raccord parfait */
+.ar::after {
+  content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: var(--ground); pointer-events: none;
+  background: url("../assets/img/ndc/scene.png") repeat-x left bottom / calc(512px * var(--px)) var(--ground); image-rendering: pixelated;
+}
+.ar > * { position: relative; z-index: 1; }
+.ar > .ar-sky, .ar > .ar-walk { position: absolute; z-index: 0; pointer-events: none; }
+.ar > .ar-walk { z-index: 0; }
+
+/* pièces (animées avec les 4 images du jeu) */
+.ar .co, .ar-mini .co {
+  display: inline-block; flex: none; width: calc(8px * 3); height: calc(8px * 3); background: url("../assets/img/ndc/coin.png") 0 0 / calc(32px * 3) calc(8px * 3); image-rendering: pixelated;
+  animation: ar-coin .7s steps(4) infinite;
+}
+@keyframes ar-coin { to { background-position: calc(-32px * 3) 0; } }
+
+/* ciel : plateformes flottantes et pièces */
+.ar-sky { inset: 0 0 var(--ground) 0; overflow: hidden; }
+.ar-sky .pf { position: absolute; width: calc(24px * var(--px)); height: calc(8px * var(--px)); background: url("../assets/img/ndc/platform.png") 0 0 / 100% 100%; image-rendering: pixelated; }
+.ar-sky .pf::before, .ar-sky .pf::after {
+  content: ""; position: absolute; bottom: 100%; width: calc(8px * var(--px)); height: calc(8px * var(--px)); margin-bottom: calc(2px * var(--px));
+  background: url("../assets/img/ndc/coin.png") 0 0 / calc(32px * var(--px)) calc(8px * var(--px)); image-rendering: pixelated; animation: ar-coin-big .7s steps(4) infinite;
+}
+.ar-sky .pf::before { left: calc(2px * var(--px)); } .ar-sky .pf::after { left: calc(14px * var(--px)); animation-delay: -.35s; }
+/* en marge du contenu : seulement sur grands écrans, pour ne jamais passer derrière la boîte ou le texte */
+.ar-sky .pf { display: none; }
+@media (min-width: 1500px) {
+  .ar-sky .pf { display: block; }
+  .ar-sky .a { left: 1.5%; top: 62%; } .ar-sky .b { right: 1.5%; top: 24%; animation-delay: -1.2s; } .ar-sky .c { right: 3%; top: 70%; animation-delay: -2.1s; }
+}
+@keyframes ar-coin-big { to { background-position: calc(-32px * var(--px)) 0; } }
+@keyframes ar-bob { to { transform: translateY(calc(-3px * var(--px))); } }
+
+/* héros et champignons du jeu qui marchent sur l'herbe */
+.ar-walk { left: 0; right: 0; bottom: calc(32px * var(--px)); height: calc(8px * var(--px)); overflow: hidden; }
+.ar-walk i { position: absolute; bottom: 0; width: calc(8px * var(--px)); height: calc(8px * var(--px)); background-repeat: no-repeat; background-size: calc(16px * var(--px)) 100%; image-rendering: pixelated; }
+.ar-walk .wk-hero { background-image: url("../assets/img/ndc/hero.png"); left: -10%; animation: ar-step .35s steps(1) infinite, ar-go 38s linear infinite; }
+.ar-walk .wk-mush { background-image: url("../assets/img/ndc/mushroom-walk.png"); right: -10%; animation: ar-step .4s steps(1) infinite, ar-back 52s linear infinite; animation-delay: 0s, -14s; }
+.ar-walk .wk-mush.b { animation-delay: 0s, -40s; }
+@keyframes ar-step { 0%, 49% { background-position: 0 0; } 50%, 100% { background-position: calc(-8px * var(--px)) 0; } }
+@keyframes ar-go { from { transform: translateX(-4vw); } to { transform: translateX(112vw); } }
+@keyframes ar-back { from { transform: translateX(4vw) scaleX(-1); } to { transform: translateX(-112vw) scaleX(-1); } }
+
+.ar-in { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; max-width: 1240px; width: 100%; margin: 0 auto; }
+
+/* ---------- La boîte de jeu ---------- */
+.ar-cab { --fs: 16px; width: min(100%, 580px, calc(100svh - var(--nav-h) - 300px)); min-width: 300px; display: grid; gap: 14px; position: sticky; top: calc(var(--nav-h) + 20px); }
+/* plaque de titre et cadre : 9-slice tiré des couleurs du jeu */
+.ar-sign, .ar-bezel { border: var(--fs) solid transparent; border-image: url("../assets/img/ndc/frame.png") 8 / var(--fs) / 0 stretch; image-rendering: pixelated; }
+.ar-sign { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 4px 8px; background: var(--brique); color: #fff; font: 700 clamp(1.1rem, 2.6vw, 1.6rem) "Pixelify Sans", monospace; letter-spacing: .08em; text-shadow: 3px 3px 0 var(--noir); }
+.ar-bezel { padding: 0; background: var(--noir); box-shadow: 0 10px 0 -2px var(--prune), 0 12px 0 var(--noir); }
+.ar-screen { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--sky); }
+.ar-frame { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; border: 0; background: var(--sky); }
+.ar-poster { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: var(--sky); cursor: pointer; }
+.ar-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; filter: brightness(.7) saturate(1.1); }
+.ar-poster .go { position: relative; padding: .8em 1.1em; background: var(--nuit); color: var(--or); border: 4px solid var(--noir); box-shadow: 0 0 0 4px var(--rose), 0 0 0 8px var(--noir), 0 8px 0 8px var(--prune); font: 700 clamp(1rem, 3.2vw, 1.5rem) "Pixelify Sans", monospace; letter-spacing: .06em; animation: ar-blink 1s steps(2) infinite; }
+.ar-poster:hover .go, .ar-poster:focus-visible .go { background: var(--fuchsia); color: #fff; }
+.ar-screen.live .ar-poster { display: none; }
+@keyframes ar-blink { 50% { opacity: .7; transform: translateY(2px); } }
+
+/* flèches tactiles : juste sous l'écran carré (téléphones et tablettes seulement) */
+.ar-pad { display: none; justify-content: space-between; align-items: center; gap: 12px; }
+.ar-pad .g { display: flex; gap: 12px; }
+.ar-key {
+  display: grid; place-items: center; width: clamp(64px, 19vw, 84px); aspect-ratio: 1; padding: 0; border: 0; cursor: pointer;
+  background: var(--brique); color: #fff; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  clip-path: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+  box-shadow: inset 0 0 0 4px var(--rose), inset 0 -8px 0 0 var(--prune);
+}
+.ar-key svg { width: 46%; height: 46%; fill: currentColor; pointer-events: none; }
+.ar-key[data-act="jump"] { background: var(--fuchsia); width: clamp(72px, 22vw, 96px); }
+.ar-key.on { background: var(--prune); transform: translateY(4px); box-shadow: inset 0 0 0 4px var(--rose); }
+@media (pointer: coarse) { .ar-pad { display: flex; } .ar-lcd .kb { display: none; } .ar-lcd .tc { display: block; } }
+
+/* panneau d'infos sous la boîte */
+.ar-deck { display: flex; align-items: center; gap: clamp(8px, 2vw, 14px); flex-wrap: wrap; padding: 10px 12px; background: var(--nuit); border: 4px solid var(--noir); box-shadow: inset 0 0 0 4px var(--brique), 0 6px 0 var(--noir); }
+.ar-lcd { flex: 1 1 180px; min-width: 0; padding: 4px 8px; color: var(--menthe); font-size: 1rem; line-height: 1.3; }
+.ar-lcd p { margin: 0; }
+.ar-lcd .tc { display: none; }
+.ar-btns { display: flex; gap: 10px; flex: none; }
+.ar-btn { padding: .6em .9em; border: 3px solid var(--noir); background: var(--or); color: var(--noir); font: 700 .85rem/1 "Pixelify Sans", monospace; letter-spacing: .04em; cursor: pointer; box-shadow: 0 5px 0 var(--orange), 0 5px 0 3px var(--noir); }
+.ar-btn.full { background: var(--menthe); box-shadow: 0 5px 0 var(--herbe), 0 5px 0 3px var(--noir); }
+.ar-btn:hover { filter: brightness(1.08); }
+.ar-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--noir); }
+.ar-btn[hidden] { display: none; }
+
+/* bouton pour revenir du plein écran */
+.ar-exit { display: none; }
+
+/* ---------- Plein écran (API native ou version CSS pour iPhone) ---------- */
+html.ar-lock, html.ar-lock body { overflow: hidden; }
+.ar-cab.is-full {
+  --fs: 14px; --pad-h: 0px;
+  position: fixed; inset: 0; z-index: 9999; width: auto; min-width: 0; margin: 0; top: 0; gap: 14px;
+  display: grid; grid-template-rows: auto auto; align-content: center; justify-items: center; padding: 60px 12px 12px;
+  background: url("../assets/img/ndc/scene.png") repeat-x left bottom / calc(512px * 3) calc(56px * 3), var(--sky);
+}
+.ar-cab.is-full .ar-sign, .ar-cab.is-full .ar-deck { display: none; }
+.ar-cab.is-full .ar-bezel { width: min(calc(100vw - 24px), calc(100vh - 72px - var(--pad-h))); width: min(calc(100vw - 24px), calc(100dvh - 72px - var(--pad-h))); }
+.ar-cab.is-full .ar-pad { width: min(calc(100vw - 24px), 520px); }
+.ar-cab.is-full .ar-exit {
+  display: block; position: fixed; z-index: 10000; top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+  min-height: 46px; padding: .5em 1em; border: 4px solid var(--noir); background: var(--fuchsia); color: #fff; cursor: pointer;
+  font: 700 1.05rem/1 "Pixelify Sans", monospace; letter-spacing: .06em; box-shadow: 0 0 0 4px var(--rose), 0 6px 0 4px var(--prune);
+}
+.ar-cab.is-full .ar-exit:active { transform: translateY(3px); }
+@media (pointer: coarse) { .ar-cab.is-full { --pad-h: 96px; } }
+@media (pointer: coarse) and (orientation: landscape) {
+  .ar-cab.is-full { --pad-h: 0px; padding: 12px; }
+  .ar-cab.is-full .ar-bezel { width: min(calc(100vw - 24px), calc(100vh - 24px)); width: min(calc(100vw - 24px), calc(100dvh - 24px)); }
+  .ar-cab.is-full .ar-pad { position: fixed; left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); width: auto; pointer-events: none; z-index: 3; }
+  .ar-cab.is-full .ar-pad .g { pointer-events: auto; }
+  .ar-cab.is-full .ar-key { opacity: .92; }
+}
+
+/* ---------- Infos autour de la boîte ---------- */
+.ar-info { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.ar-kind { margin: 0; padding: .35em .8em; background: var(--nuit); color: var(--or); font: 700 .95rem/1.2 "Pixelify Sans", monospace; letter-spacing: .1em; text-transform: uppercase; border: 3px solid var(--noir); }
+.ar-title { margin: 0; font: 700 clamp(2rem, 5.2vw, 3.6rem)/1.05 "Pixelify Sans", monospace; color: #fff; text-shadow: 4px 4px 0 var(--noir), -2px -2px 0 var(--noir), 2px -2px 0 var(--noir), -2px 2px 0 var(--noir); overflow-wrap: anywhere; }
+.ar-finale { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: .5em .9em; background: var(--fuchsia); border: 4px solid var(--noir); color: #fff; font: 700 1rem/1.2 "Pixelify Sans", monospace; letter-spacing: .05em; box-shadow: 0 0 0 4px var(--rose), 0 6px 0 4px var(--prune); }
+.ar-tagline { margin: 0; color: var(--noir); font-size: 1.45rem; line-height: 1.25; }
+.ar-card { width: 100%; padding: 16px 20px; background: var(--nuit); color: #fff; border: 4px solid var(--noir); box-shadow: inset 0 0 0 4px var(--brique), 0 6px 0 var(--noir); line-height: 1.5; }
+.ar-card p { margin: 0; }
+.ar-card .k { margin-bottom: 8px; color: var(--or); font: 700 .95rem "Pixelify Sans", monospace; letter-spacing: .1em; }
+.ar-card ul { margin: 0; padding: 0; list-style: none; }
+.ar-card li { position: relative; padding-left: 1.5em; }
+.ar-card li + li { margin-top: 4px; }
+.ar-card li::before { content: ""; position: absolute; left: 0; top: .25em; width: 1em; height: 1em; background: url("../assets/img/ndc/coin.png") 0 0 / 400% 100%; image-rendering: pixelated; }
+.ar-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ar-tags li { padding: .3em .7em; background: var(--nuit); color: var(--menthe); border: 3px solid var(--noir); font-size: 1rem; }
+.ar-links { display: flex; flex-wrap: wrap; gap: 14px; }
+.ar-link { padding: 12px 16px; border: 3px solid var(--noir); background: var(--or); color: var(--noir); font: 700 .95rem/1.2 "Pixelify Sans", monospace; letter-spacing: .04em; box-shadow: 0 5px 0 var(--orange), 0 5px 0 3px var(--noir); }
+.ar-link.primary, .ar-link:hover { background: var(--menthe); box-shadow: 0 5px 0 var(--herbe), 0 5px 0 3px var(--noir); color: var(--noir); }
+
+/* captures encadrées comme dans le jeu */
+.ar-shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2.4vw, 28px); max-width: 1240px; width: 100%; margin: 0 auto; padding: 0; list-style: none; }
+.ar-shots figure { margin: 0; border: 12px solid transparent; border-image: url("../assets/img/ndc/frame.png") 8 / 12px / 0 stretch; background: var(--brique); image-rendering: pixelated; }
+.ar-shots img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; image-rendering: pixelated; }
+.ar-shots figcaption { padding: 6px 4px 2px; color: #fff; text-align: center; font-size: 1rem; line-height: 1.2; text-shadow: 2px 2px 0 var(--noir); }
+
+/* vignette dans la liste des projets */
+.ar-mini { overflow: hidden; background: #7696DE url("../assets/img/ndc/scene.png") repeat-x left bottom / auto 48%; image-rendering: pixelated; }
+.ar-mini .gr, .ar-mini .pl { display: none; }
+.ar-mini .co { position: absolute; left: 60%; bottom: 62%; width: 14%; height: auto; aspect-ratio: 1; background-size: 400% 100%; animation: ar-coin-mini .7s steps(4) infinite; }
+@keyframes ar-coin-mini { from { background-position: 0 0; } to { background-position: 133.3333% 0; } }
+
+/* Section non épinglée */
+.world.flow { height: auto; }
+.world.flow .stage { position: relative; height: auto; min-height: 100svh; overflow: visible; }
+
+@media (max-width: 980px) {
+  .ar-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .ar-cab { position: static; width: min(100%, 560px); margin: 0 auto; }
+  .ar-info { order: 2; }
+  .ar-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ar { --px: 3; }
+  .ar-cab { --fs: 12px; min-width: 0; }
+}
+@media (max-width: 420px) {
+  .ar-btn { padding: .6em .7em; font-size: .8rem; }
+  .ar-deck { padding: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-sky .pf, .ar-walk i, .ar .co, .ar-poster .go { animation: none; }
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .ar-deck { display: block; padding: 14px 14px 18px; }
+  .ar-deck .ar-lcd { display: none; }
+  .ar-deck .ar-btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 14px; }
+  .ar-deck .ar-btn { width: 100%; min-height: 44px; padding-inline: 6px; }
+}
+.ar-tags:empty { display: none; }
+
+/* Winner's cup */
+.ar-trophy { display: flex; align-items: center; gap: 18px; }
+.ar-trophy svg { flex: none; width: clamp(72px, 9vw, 112px); height: auto; filter: drop-shadow(4px 4px 0 var(--noir)); }
+.ar-trophy .n { margin-top: 14px; color: var(--noir); font: 700 1.15rem/1.3 "Pixelify Sans", monospace; }

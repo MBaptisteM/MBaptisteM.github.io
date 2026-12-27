@@ -1,0 +1,71 @@
+/* Header: name, text and buttons on the left, planet with project satellites on the right. Fits one screen */
+.hero > * { min-width: 0; }
+.hero { min-height: 100svh; padding: calc(var(--nav-h) + 16px) max(var(--pad), (100% - 1240px) / 2 + var(--pad)) 24px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; }
+.on-journey .hero { display: none; }
+.me { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: center; }
+.me h1 span { display: block; }
+.me h1 { font-size: clamp(3.4rem, 8vw, 7rem); font-weight: 600; line-height: .95; letter-spacing: -.06em; }
+.me-intro { margin-top: 20px; max-width: 30em; font-size: clamp(1.05rem, 1.4vw, 1.22rem); line-height: 1.6; color: #b4b9c6; }
+.me .cta-row { margin-top: 28px; }
+.planet { position: relative; justify-self: end; width: min(100%, calc(100svh - var(--nav-h) - 48px)); aspect-ratio: 1; container-type: inline-size; }
+.globe { display: block; width: 100%; height: 100%; }
+.me-photo { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 38%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 6px #090a0d, 0 0 0 7px rgba(143, 176, 255, .6), 0 0 70px rgba(143, 176, 255, .35); }
+/* Flat circular orbit, never paused */
+.planet nav::before { content: ""; position: absolute; inset: 11%; border: 1px dashed rgba(233, 236, 245, .2); border-radius: 50%; }
+.me-photo { z-index: 1; }
+.sat { position: absolute; z-index: 2; left: 40%; top: 40%; width: 20%; aspect-ratio: 1; padding: 0; background: none; border: 0; color: #f3f4f7; cursor: pointer; transform: rotate(var(--a)) translateX(39cqw) rotate(calc(-1 * var(--a))); animation: orbit 60s linear infinite; }
+.sat img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); background: #090a0d; box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 60%, transparent); transition: scale .2s var(--ease); }
+.sat span { position: absolute; left: 50%; top: 88%; translate: -50% 0; padding: 3px 9px; border-radius: 8px; background: rgba(9, 10, 13, .9); font-weight: 600; font-size: clamp(.72rem, 2.4cqw, .95rem); white-space: nowrap; }
+.sat:hover img, .sat:focus-visible img { scale: 1.12; }
+@keyframes orbit {
+  from { transform: rotate(var(--a)) translateX(39cqw) rotate(calc(-1 * var(--a))); }
+  to { transform: rotate(calc(var(--a) + 360deg)) translateX(39cqw) rotate(calc(-1 * var(--a) - 360deg)); }
+}
+@media (prefers-reduced-motion: reduce) { .sat { animation: none; } }
+
+/* Contact buttons, shared with footer.
+   Adapted from uiverse.io/Itskrish01/shaggy-eel-44 (glass circle, light sweep, hover tilt) */
+.cta-row { display: flex; flex-wrap: wrap; gap: 24px; }
+.cta { --c: #fff; --tilt: 3deg; position: relative; overflow: hidden; display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); background: linear-gradient(to top right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .4)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .4); transition: scale .3s ease-out, rotate .3s ease-out, border-color .3s, box-shadow .3s, background-color .3s; }
+.cta svg { position: relative; z-index: 1; width: 28px; height: 28px; }
+.cta::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, transparent, color-mix(in srgb, var(--c) 22%, transparent), transparent); translate: -100% 0; transition: translate .7s ease-out; }
+.cta:hover, .cta:focus-visible { scale: 1.1; rotate: var(--tilt); border-color: color-mix(in srgb, var(--c) 55%, transparent); background-color: color-mix(in srgb, var(--c) 12%, transparent); box-shadow: 0 20px 34px -8px color-mix(in srgb, var(--c) 40%, transparent); }
+.cta:hover::before, .cta:focus-visible::before { translate: 100% 0; }
+.cta:active { scale: .95; rotate: 0deg; }
+.cta-email { --c: #22c55e; --tilt: 2deg; }
+.cta-linkedin { --c: #3b9cff; --tilt: 2deg; }
+
+/* Contact buttons stretch to the exact width of the paragraph above them */
+.me-text { width: 100%; max-width: 31rem; }
+.me-intro { max-width: none; }
+.me .cta-row { flex-wrap: nowrap; gap: 14px; }
+.me .cta { flex: 1; width: auto; border-radius: 999px; }
+.me .cta:hover, .me .cta:focus-visible { scale: 1.05; }
+
+@media (max-width: 860px) {
+  .me-text { justify-self: center; }
+  .me { grid-template-columns: minmax(0, 1fr); gap: 16px; text-align: center; }
+  .planet { order: -1; justify-self: center; width: min(100%, 44svh); }
+  .me h1 { font-size: 2.6rem; }
+  .me h1 span { display: inline; }
+  .me-intro { margin-top: 10px; font-size: .98rem; line-height: 1.5; }
+  .me .cta-row { margin-top: 18px; justify-content: center; }
+  .cta { width: 60px; height: 60px; }
+  .cta svg { width: 25px; height: 25px; }
+}
+
+/* CV download: same glass, light sweep and tilt as the network buttons */
+.cv-btn { --c: #c9d6ff; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 12px; max-width: 31rem; min-height: 60px; margin-top: 14px; border-radius: 999px; color: #f3f4f7; font-weight: 600; border: 1px solid color-mix(in srgb, var(--c) 22%, transparent); background: linear-gradient(to top right, rgba(0, 0, 0, .6), rgba(0, 0, 0, .4)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .4); transition: scale .3s ease-out, rotate .3s ease-out, border-color .3s, box-shadow .3s, background-color .3s; }
+.cv-btn svg { width: 28px; height: 28px; color: var(--c); }
+.cv-btn::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, transparent, color-mix(in srgb, var(--c) 22%, transparent), transparent); translate: -100% 0; transition: translate .7s ease-out; }
+@media (hover: hover) {
+  .cv-btn:hover { scale: 1.03; rotate: 1deg; border-color: color-mix(in srgb, var(--c) 55%, transparent); background-color: color-mix(in srgb, var(--c) 12%, transparent); box-shadow: 0 20px 34px -8px color-mix(in srgb, var(--c) 40%, transparent); }
+  .cv-btn:hover::before { translate: 100% 0; }
+}
+.cv-btn:active { scale: .97; }
+@media (max-width: 860px) { .cv-btn { min-height: 52px; margin: 12px auto 0; } }
+
+/* Softer hover on the project worlds */
+.sat img { transition: scale .7s cubic-bezier(.25, .6, .3, 1), box-shadow .7s ease; }
+.sat:hover img, .sat:focus-visible img { scale: 1.08; }
+.sat img[src*="drone-hackathon"] { object-fit: contain; padding: 4px; background: #fff; }

@@ -1,0 +1,118 @@
+/* Scene: forest (Vindicta, game sprites + wood panels) */
+.vf {
+  --cream: #f6ecd2; --gold: #f0b04a; --wood: #6b4226;
+  position: relative; height: 100%; overflow: hidden; font-family: Georgia, "Times New Roman", serif; color: var(--cream);
+  background: linear-gradient(#8fd0e8, #dff1d6 70%, #f2efc4);
+}
+.vf-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* sprites: moved by script */
+.vf-hero, .vf-fairy, .vf-gob { position: absolute; left: 0; top: 0; max-width: none; pointer-events: none; will-change: transform; }
+.vf-hero { z-index: 10; }
+.vf-hero::before { content: ""; position: absolute; left: 8%; right: 8%; bottom: -2%; height: 8%; border-radius: 50%; background: rgba(0, 0, 0, .25); }
+.vf-sprite { position: absolute; inset: 0; background-repeat: no-repeat; }
+.vf-sprite.idle { background-image: url("../assets/img/vindicta/hero-idle.webp"); background-size: 600% 400%; }
+.vf-sprite.run { background-image: url("../assets/img/vindicta/hero-run.webp"); background-size: 500% 400%; visibility: hidden; }
+.vf-hero.running .run { visibility: visible; }
+.vf-hero.running .idle { visibility: hidden; }
+.vf-fairy { z-index: 11; width: auto; }
+.vf-gob { z-index: 5; background-repeat: no-repeat; background-size: 400% 300%; }
+.vf-gob.goblin-green { background-image: url("../assets/img/vindicta/goblin-green.webp"); }
+.vf-gob.goblin-blue { background-image: url("../assets/img/vindicta/goblin-blue.webp"); }
+.vf-gob.goblin-red { background-image: url("../assets/img/vindicta/goblin-red.webp"); }
+
+/* screenshots in wooden frames */
+.vf-row { position: absolute; z-index: 4; left: 0; right: 0; top: max(calc(var(--nav-h) + 28px), 15vh); display: flex; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 56px); padding: 0 16px; opacity: 0; visibility: hidden; }
+.vf-card { margin: 0; padding: 14px 16px; background: url("../assets/img/vindicta/panel-wide.webp") center / 100% 100%; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .25)); }
+.vf-card img { display: block; height: clamp(130px, 30vh, 280px); width: auto; max-width: 68vw; object-fit: cover; }
+.vf-more { text-align: center; }
+.vf-more div { display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.vf-card.vf-more img { max-width: 24vw; object-fit: contain; }
+.vf-card.trio img { height: clamp(100px, 22vh, 210px); max-width: 8vw; }
+.vf-more figcaption { margin-top: 6px; color: #f6ecd2; font: 700 .85rem/1.2 "Cinzel", serif; letter-spacing: .12em; text-transform: uppercase; }
+
+/* wood panels from the game */
+.vf-logo, .vf-lore, .vf-cta { position: absolute; z-index: 12; opacity: 0; container-type: inline-size; background-position: center; background-size: 100% 100%; background-repeat: no-repeat; }
+.vf-logo, .vf-cta { aspect-ratio: 1100 / 590; display: grid; place-content: center; justify-items: center; gap: 3.5cqw; padding: 0 8%; text-align: center; background-image: url("../assets/img/vindicta/panel-wide.webp"); }
+.vf-logo { top: calc(var(--nav-h) + 12px); width: min(94vw, 580px, 82vh); left: calc(50% - min(47vw, 290px, 41vh)); }
+.vf-logo h3 { width: 90%; margin: 0; }
+.vf-logo h3 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); }
+.vf-logo p { font: italic 700 max(13px, 3.4cqw)/1.35 "Cinzel", Georgia, serif; color: #f6ecd2; text-shadow: 0 2px 0 #2a1a0e; }
+
+.vf-lore { --w: min(80vw, 420px, 52vh); width: var(--w); aspect-ratio: 760 / 1060; right: var(--pad); top: calc(var(--nav-h) + 10px); background-image: url("../assets/img/vindicta/panel-shield.webp"); }
+.vf-kind { position: absolute; left: 19%; right: 19%; top: 2%; height: 12%; display: grid; place-content: center; text-align: center; color: #f6d998; font: 700 3.6cqw/1.35 "Cinzel", serif; letter-spacing: .08em; text-transform: uppercase; }
+.vf-text { position: absolute; left: 12%; right: 12%; top: 20%; bottom: 13%; display: flex; flex-direction: column; justify-content: center; gap: 5cqw; text-align: center; }
+.vf-text p { font-size: 5cqw; line-height: 1.45; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); }
+.vf-text ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 2cqw; }
+.vf-text li { padding: .2em .8em; background: #efe0b4; color: #3b2615; border: 2px solid #3a2414; font-size: 3.5cqw; }
+
+.vf-cta { width: min(92vw, 560px); left: calc(50% - min(46vw, 280px)); top: calc(var(--nav-h) + 6vh); gap: 4cqw; }
+.vf-cta > img { width: 62cqw; height: auto; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .5)); }
+.vf-cta p { max-width: 80cqw; font: italic 700 4.6cqw/1.35 "Cinzel", serif; color: var(--cream); text-shadow: 0 2px 0 #2a1a0e; }
+.vf-cta div { display: flex; flex-wrap: wrap; justify-content: center; gap: 4cqw; }
+.vf-link { display: inline-block; padding: .2em 0; color: var(--gold); font: 700 max(14px, 3.8cqw)/1.3 "Cinzel", serif; letter-spacing: .04em; text-decoration: none; text-shadow: 0 2px 0 #2a1a0e; background: linear-gradient(currentColor, currentColor) center bottom / 100% 2px no-repeat; transition: color .2s; }
+.vf-link::after { content: " →"; }
+.vf-link:hover, .vf-link:focus-visible { color: #fff6dc; }
+.vf-hint { color: #fff6dc; font-family: "Cinzel", serif; font-weight: 700; z-index: 12; text-shadow: 0 1px 4px #000; }
+
+.vf-mini { background: linear-gradient(#8fd0e8, #dff1d6); overflow: hidden; }
+.vf-mini .h1, .vf-mini .h2 { position: absolute; left: -10%; right: -10%; clip-path: polygon(0 100%, 12% 40%, 30% 70%, 52% 20%, 75% 60%, 100% 30%, 100% 100%); }
+.vf-mini .h1 { bottom: 20%; height: 46%; background: #7fb592; }
+.vf-mini .h2 { bottom: -4%; height: 50%; background: #4f8430; }
+.vf-mini .fa { position: absolute; left: 58%; top: 34%; width: 14px; height: 14px; border-radius: 50%; background: #f4a6c8; box-shadow: -8px 2px 0 -3px #efe0b4, 8px 2px 0 -3px #efe0b4; animation: vfsway 2s ease-in-out infinite; }
+
+@media (max-width: 700px) {
+  .vf-lore { --w: min(80vw, 46vh); right: calc(50% - var(--w) / 2); }
+  .vf-row { top: calc(var(--nav-h) + 40px); }
+  /* captures entières : la largeur commande, sans recadrage */
+  .vf-card img { width: min(84vw, 520px); height: auto; max-width: none; }
+  .vf-card img.tall { width: auto; height: min(42svh, 360px); }
+  .vf-row.shots { z-index: 9; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; left: 0; right: 0; margin-inline: auto; width: min(92vw, 440px); top: calc(var(--nav-h) + 4svh); padding: 0; }
+  .vf-row.shots .vf-card { padding: 0; background: none; filter: none; min-width: 0; border: 0; box-shadow: none; border-radius: 0; overflow: hidden; }
+  .vf-row.shots .vf-card:first-child { grid-column: 1 / -1; }
+  .vf-row.shots .vf-card img, .vf-row.shots .vf-card img.tall { display: block; width: 100%; max-width: none; max-height: none; height: min(30svh, 250px); object-fit: cover; }
+  .vf-row.shots .vf-card:first-child img { height: auto; aspect-ratio: 2.1; }
+}
+
+.vf { touch-action: pan-y pinch-zoom; overscroll-behavior-x: contain; }
+@media (max-width: 760px) { .vf-row.shots .vf-card, .vf-row.shots .vf-card img { border-radius: 0; } }
+.vf-text ul:empty { display: none; }
+
+/* Phones: the hero walks in front of every panel and capture */
+@media (max-width: 700px) { .vf-hero { z-index: 13; } .vf-fairy { z-index: 14; } }
+.vf-text p { font-size: 4.1cqw; line-height: 1.4; }
+
+/* One screen: board on top, captures sliding behind the hero */
+.vf-board { position: absolute; z-index: 9; left: 50%; translate: -50% 0; top: calc(var(--nav-h) + 10px); width: min(760px, 94vw); padding: 12px 22px 16px; text-align: center; color: #f6e7c8; border: 4px solid #3a2414; border-radius: 10px; background: repeating-linear-gradient(90deg, #6b4022 0 28px, #5a3419 28px 30px); box-shadow: 0 8px 0 rgba(0, 0, 0, .28); }
+.vf-board h3 { margin: 0; }
+.vf-board h3 img { height: min(8svh, 66px); width: auto; }
+.vf-board p { margin: 6px 0 10px; font-size: clamp(.82rem, 2.1svh, 1.1rem); line-height: 1.4; }
+.vf-reel { position: absolute; z-index: 4; left: 0; top: 46svh; display: flex; width: max-content; will-change: transform; }
+.vf-reel img { height: 30svh; width: auto; margin-right: 16px; border: 4px solid #3a2414; box-shadow: 0 10px 22px rgba(0, 0, 0, .35); }
+.vf-hero { z-index: 13; }
+.vf-fairy { z-index: 14; }
+@media (max-width: 700px) {
+  .vf-board { padding: 8px 14px 12px; }
+  .vf-board p { font-size: clamp(.78rem, 1.8svh, .95rem); }
+  .vf-reel { top: 51svh; }
+  .vf-reel img { height: 22svh; }
+}
+.vf .vf-board .vf-link { display: inline-block; margin: 0; padding: 4px 0; font-size: clamp(.85rem, 2.2svh, 1.1rem); line-height: 1.3; }
+
+.vf .vf-board { border: 0; border-radius: 0; box-shadow: none; background: url("../assets/img/vindicta/panel-wide.webp") center / 100% 100%; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .25)); padding: 26px 52px 30px; }
+@media (max-width: 700px) { .vf .vf-board { width: 97vw; padding: 20px 30px 22px; } .vf .vf-board h3 img { height: min(6svh, 46px); } .vf .vf-board p { font-size: clamp(.74rem, 1.7svh, .9rem); margin: 4px 0 6px; } }
+.vf { cursor: grab; }
+.vf:active { cursor: grabbing; }
+.vf img { -webkit-user-drag: none; user-select: none; }
+
+/* The board is never stretched: it keeps the panel's 1100 x 590 shape and its content scales with it */
+.vf { --board: min(600px, 98vw, 82svh); }
+.vf .vf-board { width: var(--board); aspect-ratio: 1100 / 590; container-type: inline-size; padding: 0; display: block; top: calc(var(--nav-h) + 8px); }
+.vf .vf-board > * { margin-inline: 9cqw; }
+.vf .vf-board h3 { margin-top: 7cqw; }
+.vf .vf-board h3 img { height: 10cqw; }
+.vf .vf-board p { margin-block: 2cqw; font-size: 3.05cqw; line-height: 1.38; }
+.vf .vf-board .vf-link { font-size: 3.3cqw; padding: 0; }
+.vf .vf-reel { top: calc(var(--nav-h) + 20px + var(--board) / 1.864); }
+.vf .vf-reel img { height: min(30svh, 260px); }
+@media (max-width: 700px) { .vf .vf-reel img { height: 22svh; } .vf .vf-board p { font-size: 3.15cqw; } }
