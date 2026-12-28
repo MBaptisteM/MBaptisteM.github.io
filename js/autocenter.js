@@ -48,7 +48,6 @@
     const from = scrollY, dist = Math.min(to, root.scrollHeight - innerHeight) - from;
     if (Math.abs(dist) < 2) return;
     if (reduce) { scrollTo({ top: from + dist, behavior: "instant" }); return; }
-    if (matchMedia("(pointer: coarse)").matches) { scrollTo({ top: from + dist, behavior: "smooth" }); return; }
     let t0 = null;
     const step = (ms) => {
       t0 ??= ms;
@@ -64,15 +63,31 @@
   const interrupt = () => { stop(); arm(); };
 
   addEventListener("scroll", () => { if (!raf) arm(); }, { passive: true });
-  addEventListener("resize", interrupt);
+  // On phones the browser bar resizes the page during a glide: only a change of width (rotation) stops it
+  let width = innerWidth;
+  addEventListener("resize", () => {
+    if (innerWidth !== width) { width = innerWidth; interrupt(); }
+    else if (!raf) arm();
+  });
   addEventListener("wheel", interrupt, { passive: true });
   addEventListener("keydown", interrupt);
-  addEventListener("touchstart", () => { touching = true; stop(); }, { passive: true });
-  const lift = (e) => { touching = e.touches.length > 0; if (!touching) arm(); };
+  // The end of a touch is sent to the element first touched. If that element has been redrawn meanwhile
+  // (typed text, counters), it never reaches the page: so we also listen on the element itself.
+  function lift(e) {
+    touching = e.touches.length > 0;
+    if (!touching) arm();
+  }
+  addEventListener("touchstart", (e) => {
+    touching = true; mouseDown = false;
+    stop();
+    e.target.addEventListener("touchend", lift, { passive: true, once: true });
+    e.target.addEventListener("touchcancel", lift, { passive: true, once: true });
+  }, { passive: true, capture: true });
   addEventListener("touchend", lift, { passive: true });
   addEventListener("touchcancel", lift, { passive: true });
   // Souris maintenue (barre de défilement, glisser dans la forêt)
-  addEventListener("mousedown", () => { mouseDown = true; stop(); }, true);
+  // (phones send a fake mousedown after a tap, sometimes without its mouseup: ignored there)
+  addEventListener("mousedown", () => { if (matchMedia("(pointer: coarse)").matches) return; mouseDown = true; stop(); }, true);
   const release = () => { if (mouseDown) { mouseDown = false; arm(); } };
   addEventListener("mouseup", release, true);
   addEventListener("mousemove", (e) => { if (!e.buttons) release(); }, { passive: true });

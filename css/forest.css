@@ -117,4 +117,8 @@
 .vf .vf-reel img { height: min(30svh, 260px); }
 @media (max-width: 700px) { .vf .vf-reel img { height: 22svh; } .vf .vf-board p { font-size: 3.15cqw; } }
 
+/* title centered, and everything kept on the wood, away from the metal frame (phones included) */
+.vf .vf-board h3 img { margin-inline: auto; }
+.vf .vf-board h3, .vf .vf-board p, .vf .vf-board > div { margin-inline: 10cqw; }
+
 .vf { touch-action: pan-y; }

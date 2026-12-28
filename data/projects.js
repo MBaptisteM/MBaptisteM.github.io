@@ -109,7 +109,7 @@ DATA.projects = [
     thumb: "assets/img/ocr/thumb.webp",
     scene: "ocr",
     theme: { bg: "#ece0c5", fg: "#141d4f", accent: "#0b24bd" },
-    title: "OCR Word Solver",
+    title: { fr: "OCR résolveur de mots mêlés", en: "OCR Word Solver" },
     short: "OCR",
     kind: { fr: "OCR en C · Projet EPITA à quatre", en: "OCR in C · EPITA team of four" },
     tagline: { fr: "Une OCR lit chaque caractère de l'image, puis la grille se résout.", en: "An OCR reads every character in the picture, then the grid gets solved." },

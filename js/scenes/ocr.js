@@ -47,21 +47,14 @@
     const stages = p.stages.map((x, i) => h("li", {}, h("b", {}, String(i + 1)), h("p", {}, h("strong", {}, tr(x.name)), L(" : ", ": "), tr(x.text))));
     const caption = h("p", { class: "oc-caption" });
 
-    let current = 0, still = null, t0 = null, state = "", drawn = "", fed = -1;
+    let current = 0, t0 = null, state = "", drawn = "", fed = -1;
 
     const picks = p.grids.map((g, i) => h("button", { class: "oc-pick", type: "button", "aria-label": `${L("Grille", "Grid")} ${i + 1}, ${L("niveau", "level")} ${g.level}`, onclick: () => show(i) },
       h("img", { src: src(`${g.id}-input`), alt: "", loading: "lazy" })));
-    const extra = [["menu", "Menu"], ["train", L("Entraînement", "Training")]].map(([name, label]) =>
-      h("button", { class: "oc-tab", type: "button", onclick: () => showStill(name) }, label));
-
-    function mark() {
-      picks.forEach((b, i) => b.classList.toggle("on", !still && i === current));
-      extra.forEach((b, i) => b.classList.toggle("on", still === ["menu", "train"][i]));
-      el.classList.toggle("is-still", !!still);
-    }
+    const mark = () => picks.forEach((b, i) => b.classList.toggle("on", i === current));
     function show(i) {
       const id = p.grids[i].id;
-      current = i; still = null; t0 = null; state = ""; drawn = ""; fed = -1;
+      current = i; t0 = null; state = ""; drawn = ""; fed = -1;
       before.src = src(`${id}-input`);
       clean.src = src(`${id}-clean`);
       after.src = src(`${id}-solved`);
@@ -69,18 +62,6 @@
       mark();
       paint(reduce ? DONE : 0);
     }
-    function showStill(name) {
-      still = name; state = "";
-      before.src = after.src = src(name);
-      stages.forEach((li) => li.classList.remove("on"));
-      clean.style.opacity = 0;
-      g2.clearRect(0, 0, 1000, 600);
-      after.style.clipPath = "none";
-      scan.style.opacity = 0;
-      status.textContent = name === "menu" ? "Menu" : L("Entraînement du réseau", "Training the network");
-      mark();
-    }
-
     // boxes around the letters found so far; the read ones are replaced by the character the network gave
     function boxes(cut, read, focus) {
       const key = `${cut}/${read}/${focus}`;
@@ -153,13 +134,12 @@
           win,
           h("ol", { class: "oc-steps" }, steps),
           caption,
-          h("div", { class: "oc-picks" }, picks),
-          h("div", { class: "oc-tabs" }, extra))));
+          h("div", { class: "oc-picks" }, picks))));
 
     show(0);
 
     function update(prog, ms) {
-      if (still || !ms) return;
+      if (!ms) return;
       if (t0 === null) t0 = ms;
       if (ms - t0 >= NEXT) { show((current + 1) % p.grids.length); t0 = ms; return; }
       paint(ms - t0);
