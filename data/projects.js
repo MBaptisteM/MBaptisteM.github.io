@@ -1,5 +1,5 @@
 // To add a project: copy a block, edit it, place it anywhere in the list.
-// scene: terminal | kingdom | dispatch | forest | arcade | generic  (each one is a different mini-site, see js/scenes/)
+// scene: terminal | kingdom | dispatch | ocr | forest | arcade | generic  (each one is a different mini-site, see js/scenes/)
 // captions: optional, one label per image. play: optional playable game shown in the arcade scene (see games/README.md)
 // theme: colors used to tint the menu while this project is on screen
 // finale: optional closing line some scenes display
@@ -102,6 +102,29 @@ DATA.projects = [
     tags: [{ fr: "Optimisation de graphes", en: "Graph optimization" }, { fr: "Logistique de crise", en: "Crisis logistics" }, "C"],
     images: ["assets/img/grand-palais.svg"],
     links: [{ label: "GitHub", url: "https://github.com/MBaptisteM/artefac-drone-defense" }],
+    page: null
+  },
+  {
+    id: "ocr",
+    thumb: "assets/img/ocr/thumb.webp",
+    scene: "ocr",
+    theme: { bg: "#ece0c5", fg: "#141d4f", accent: "#0b24bd" },
+    title: "OCR Word Solver",
+    short: "OCR",
+    kind: { fr: "OCR en C · Projet EPITA à quatre", en: "OCR in C · EPITA team of four" },
+    tagline: { fr: "Une OCR lit chaque caractère de l'image, puis la grille se résout.", en: "An OCR reads every character in the picture, then the grid gets solved." },
+    // the four stages, in the order the animation plays them
+    stages: [
+      { name: { fr: "Prétraitement", en: "Preprocessing" }, text: { fr: "L'image est redressée, passée en noir et blanc et rendue plus nette.", en: "The picture is straightened, turned black and white and made sharper." } },
+      { name: { fr: "Extraction", en: "Extraction" }, text: { fr: "Les éléments parasites sont écartés, puis chaque lettre est détectée et séparée.", en: "Stray marks are removed, then each letter is detected and separated." } },
+      { name: { fr: "OCR", en: "OCR" }, text: { fr: "Un réseau de neurones transforme chaque image de lettre en caractère.", en: "A neural network turns each letter image into a character." } },
+      { name: { fr: "Solveur", en: "Solver" }, text: { fr: "Une fois tous les éléments réunis, il résout la grille.", en: "Once it has all the pieces, it solves the grid." } }
+    ],
+    tags: [],
+    shots: "assets/img/ocr/",
+    grids: [{ id: "lvl2_1", level: 2 }, { id: "lvl2_2", level: 2 }, { id: "lvl3_1", level: 3 }],
+    images: ["assets/img/ocr/lvl2_1-solved.webp"],
+    links: [{ label: "GitHub", url: "https://github.com/MBaptisteM/OCR_project_spe" }],
     page: null
   },
   {

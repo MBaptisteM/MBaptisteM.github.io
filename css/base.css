@@ -54,6 +54,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .gh[data-u="terminal"] { --gb: #030b17; --gf: #5cb8ff; --gr: #5cb8ff; --gs: 0 0 10px rgba(92, 184, 255, .55), inset 0 0 8px rgba(92, 184, 255, .35); }
 .gh[data-u="kingdom"] { --gb: radial-gradient(circle at 35% 30%, #c23a28, #7c1a10); --gf: #f7e9c1; --gr: #c8932a; --gs: 0 2px 6px rgba(58, 36, 18, .55); }
 .gh[data-u="dispatch"] { --gb: #050b14; --gf: #5cc8ff; --gr: #5cc8ff; --gs: 0 0 0 3px #050b14, 0 0 0 4px rgba(92, 200, 255, .55); }
+.gh[data-u="ocr"] { --gb: #0b24bd; --gf: #ece0c5; --gr: #ece0c5; --gs: 0 0 0 2px #0b24bd, 0 4px 0 2px rgba(11, 36, 189, .3); }
 .gh[data-u="forest"] { --gb: repeating-linear-gradient(90deg, #7a4a28 0 9px, #5f3a1e 9px 11px); --gf: #f6ecd2; --gr: #aab2bc; --gs: 0 0 0 2px #3a3f44, 0 3px 0 2px rgba(0, 0, 0, .3); }
 .gh[data-u="arcade"] { --gb: #ff77a8; --gf: #1d2b53; --gr: #1d2b53; --gs: 0 0 0 2px #fff1e8, 0 4px 0 2px #1d2b53; }
 .gh-btn { background: var(--gb); }
@@ -93,6 +94,7 @@ h1, h2, h3, h4, p, figure { margin: 0; }
 .p-item[data-scene="terminal"] .p-title { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; font-size: clamp(1.15rem, 3vw, 1.6rem); }
 .p-item[data-scene="kingdom"] .p-title { font-family: "UnifrakturCook", serif; font-weight: 700; font-size: clamp(1.5rem, 4vw, 2.1rem); }
 .p-item[data-scene="dispatch"] .p-title { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; font-size: clamp(1.4rem, 3.8vw, 2rem); }
+.p-item[data-scene="ocr"] .p-title { font-family: "Pixelify Sans", monospace; font-weight: 700; text-transform: uppercase; font-size: clamp(1.4rem, 3.8vw, 2rem); }
 .p-item[data-scene="forest"] .p-title { font-family: "Cinzel", serif; font-weight: 500; font-size: clamp(1.25rem, 3.2vw, 1.8rem); }
 .p-item[data-scene="arcade"] .p-title { font-family: "Pixelify Sans", monospace; font-weight: 400; font-size: clamp(1.4rem, 3.8vw, 2rem); }
 .p-item[data-scene="journey"] .p-title { font-weight: 600; font-size: clamp(1.5rem, 4vw, 2.1rem); }
