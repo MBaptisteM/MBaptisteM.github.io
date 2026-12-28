@@ -4,7 +4,7 @@
 
   const DELAY = 350;      // ms sans scroll avant de recentrer
   const DURATION = 550;   // durée du glissement
-  const MIN_SHOWN = .7;   // part minimale de l'écran que le projet doit occuper
+  const MIN_SHOWN = .5;   // part minimale de l'écran que le projet doit occuper
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
@@ -21,9 +21,9 @@
     const footer = document.getElementById("footer");
     if (footer.getBoundingClientRect().top < vh - 1) return null;
     for (const el of document.querySelectorAll("#view-projects .world")) {
-      const r = el.getBoundingClientRect();
+      const r = el.firstElementChild.getBoundingClientRect(); // its own screen, not the overlap
       if (Math.min(r.bottom, vh) - Math.max(r.top, 0) < vh * MIN_SHOWN) continue;
-      if (r.height <= vh + 2) return scrollY + r.top - (vh - r.height) / 2;
+      if (!el.classList.contains("flow")) return scrollY + r.top;
       // Projet plus haut que l'écran : on le lit librement, on ne corrige que son bord haut
       if (r.top > 0) return scrollY + r.top;
     }
@@ -48,6 +48,7 @@
     const from = scrollY, dist = Math.min(to, root.scrollHeight - innerHeight) - from;
     if (Math.abs(dist) < 2) return;
     if (reduce) { scrollTo({ top: from + dist, behavior: "instant" }); return; }
+    if (matchMedia("(pointer: coarse)").matches) { scrollTo({ top: from + dist, behavior: "smooth" }); return; }
     let t0 = null;
     const step = (ms) => {
       t0 ??= ms;

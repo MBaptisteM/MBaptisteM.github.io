@@ -139,7 +139,7 @@
     const X = (x) => ox + x * S, Y = (y) => oy + y * S;
 
     function resize() {
-      const dpr = Math.min(2, devicePixelRatio || 1);
+      const dpr = Math.min(matchMedia("(pointer: coarse)").matches ? 1.5 : 2, devicePixelRatio || 1);
       W = el.clientWidth; H = el.clientHeight;
       cv.width = W * dpr; cv.height = H * dpr;
       g.setTransform(dpr, 0, 0, dpr, 0, 0);

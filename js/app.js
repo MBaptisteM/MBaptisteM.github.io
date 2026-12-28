@@ -159,7 +159,9 @@
     const scene = factory(ctxFor(p));
     const el = h("section", {
       class: `world track${factory.flow ? " flow" : ""}`, id: `projects-${p.id}`, style: factory.flow ? null : `--len:${factory.span || 400}`, ...themeAttrs(p.theme)
-    }, h("div", { class: "stage" }, scene.el));
+    },
+    h("i", { class: "slot", "aria-hidden": "true", ...themeAttrs(p.theme) }),
+    h("div", { class: "stage" }, scene.el, h("i", { class: "fx-shade", "aria-hidden": "true" })));
     scene.start = START_AT[p.scene] || 0;
     worlds.set(el, scene);
     return el;
@@ -305,7 +307,7 @@
   let ghKey = null;
   function syncRepo() {
     const mid = innerHeight / 2;
-    const el = state.view === "projects" && [...worlds.keys()].find((w) => { const r = w.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+    const el = state.view === "projects" && [...worlds.keys()].find((w) => { const r = w.firstElementChild.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
     const p = el ? projects.find((x) => `projects-${x.id}` === el.id) : null;
     const key = `${p ? p.id : "me"}:${state.lang}`;
     if (key === ghKey) return;
@@ -447,21 +449,22 @@
 
   const trackIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      if (e.isIntersecting) setActive(e.target.id === "hero" ? null : e.target.id.split("-").slice(1).join("-"));
+      const id = e.target.id === "hero" ? "" : e.target.parentNode.id.split("-").slice(1).join("-");
+      if (e.isIntersecting) setActive(id || null);
     });
   }, { rootMargin: "-50% 0px -50% 0px" });
 
   // Only worlds near the screen are rendered
   const liveIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
-      const scene = worlds.get(e.target);
+      const world = e.target.parentNode, scene = worlds.get(world);
       if (!scene) return;
       if (e.isIntersecting) {
-        live.add(e.target);
+        live.add(world);
         scene.resize?.();
         scene.on?.();
       } else {
-        live.delete(e.target);
+        live.delete(world);
         scene.off?.();
         scene.t0 = null; // replays next time
       }
@@ -472,9 +475,9 @@
   function observeAll() {
     live.clear();
     $$(".rv").forEach((el) => revealIO.observe(el));
-    $$(".themed, .world").forEach((el) => themeIO.observe(el));
-    $$(".track").forEach((el) => trackIO.observe(el));
-    worlds.forEach((_, el) => liveIO.observe(el));
+    $$(".themed, .world > .slot").forEach((el) => themeIO.observe(el));
+    $$("#hero, .world > .slot").forEach((el) => trackIO.observe(el));
+    worlds.forEach((_, el) => liveIO.observe(el.firstElementChild));
   }
 
   /* ---------- Frame loop ---------- */
@@ -485,9 +488,10 @@
     raf = 0;
     const vh = innerHeight;
     live.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - vh));
+      const r = el.firstElementChild.getBoundingClientRect();
       const scene = worlds.get(el);
+      if (r.bottom <= 1 || r.top >= vh - 1) return; // off screen or hidden under the next card: no drawing
+      const p = clamp(-r.top / Math.max(1, r.height - vh));
       if (scene.play) {
         if (scene.t0 == null && ms && r.top < vh * .5 && r.bottom > vh * .5) scene.t0 = ms;
         const sec = reduceMotion ? 1e3 : scene.t0 == null ? 0 : (ms - scene.t0) / 1000;

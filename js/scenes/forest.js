@@ -171,7 +171,7 @@
     function resize() {
       const w = el.clientWidth, hh = el.clientHeight;
       if (!w || !hh) return;
-      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(devicePixelRatio || 1, matchMedia("(pointer: coarse)").matches ? 1.25 : 1.5);
       W = w; H = hh;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -269,10 +269,9 @@
         touch.side = Math.abs(x - touch.x) > Math.abs(y - touch.y);
       }
       if (!touch.side) return;
-      e.preventDefault();
       walk((touch.x - x) * 2.2);
       touch.x = x;
-    }, { passive: false });
+    }, { passive: true }); // never makes scrolling wait: CSS "touch-action: pan-y" keeps sideways swipes for the hero
 
     return { el, update, resize, on, play: [[0, 0], [45, 1]] };
   };

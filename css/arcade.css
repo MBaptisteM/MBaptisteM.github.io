@@ -195,3 +195,15 @@ html.ar-lock .nav { display: none; }
 .ar-trophy { display: flex; align-items: center; gap: 18px; }
 .ar-trophy svg { flex: none; width: clamp(72px, 9vw, 112px); height: auto; filter: drop-shadow(4px 4px 0 var(--noir)); }
 .ar-trophy .n { margin-top: 14px; color: var(--noir); font: 700 1.15rem/1.3 "Pixelify Sans", monospace; }
+
+/* Phones and tablets: the browser bars slide away while scrolling, so a project must be as tall as the
+   LARGEST screen (lvh) or the next one peeks in. Its content follows the visible part (dvh), so nothing
+   is ever hidden behind a bar. The section height never changes, so the page does not jump. */
+@supports (height: 100lvh) {
+  @media (pointer: coarse), (max-width: 980px) {
+    .world:not(.flow) { height: calc(var(--len, 400) * 1lvh); }
+    .world:not(.flow) .stage { height: 100lvh; }
+    .world:not(.flow) .stage > * { height: 100dvh; }
+    .world.flow .stage, .world.flow .stage > * { min-height: 100lvh; }
+  }
+}

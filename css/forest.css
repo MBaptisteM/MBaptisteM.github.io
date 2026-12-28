@@ -116,3 +116,5 @@
 .vf .vf-reel { top: calc(var(--nav-h) + 20px + var(--board) / 1.864); }
 .vf .vf-reel img { height: min(30svh, 260px); }
 @media (max-width: 700px) { .vf .vf-reel img { height: 22svh; } .vf .vf-board p { font-size: 3.15cqw; } }
+
+.vf { touch-action: pan-y; }

@@ -1,0 +1,31 @@
+/* Stacked cards: each project but the last gets one extra screen of height, and the next one is pulled up
+   by as much. Positions do not change, but the stage stays stuck while the next project slides over it. */
+#view-projects .world:not(.flow):has(+ .world) { height: 200svh; }
+#view-projects .world + .world { margin-top: -100svh; }
+#view-projects .world.flow + .world { margin-top: 0; }
+/* what "this project is on screen" is measured on: its first screen only */
+.world > .slot { position: absolute; top: 0; left: 0; width: 1px; height: 100svh; visibility: hidden; pointer-events: none; }
+.world.flow > .slot { height: 100%; }
+.stage.fx-card { border-radius: 24px 24px 0 0; box-shadow: 0 -10px 24px rgba(0, 0, 0, .4); }
+.fx-shade { position: absolute; inset: 0; z-index: 100; background: #000; opacity: 0; pointer-events: none; }
+.world.flow .stage > .fx-shade { display: none; }
+
+@supports (height: 100lvh) {
+  @media (pointer: coarse), (max-width: 980px) {
+    #view-projects .world:not(.flow):has(+ .world) { height: 200lvh; }
+    #view-projects .world + .world { margin-top: -100lvh; }
+    #view-projects .world.flow + .world { margin-top: 0; }
+    .world > .slot { height: 100lvh; }
+    .world.flow > .slot { height: 100%; }
+    .world .stage > .fx-shade { height: 100%; min-height: 0; }
+  }
+}
+
+/* Phones and tablets: drop the effects that make scrolling stutter */
+@media (pointer: coarse) {
+  :root { transition: none; } /* gliding colours restyled the whole page on every frame */
+  .nav { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 92%, transparent); }
+  .tm::before { mix-blend-mode: normal; opacity: .5; }
+  .tm::after { animation: none; }
+  .oc-net.go .w line { animation: none; }
+}
