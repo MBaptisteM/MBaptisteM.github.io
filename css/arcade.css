@@ -104,6 +104,8 @@
 
 /* ---------- Plein écran (API native ou version CSS pour iPhone) ---------- */
 html.ar-lock, html.ar-lock body { overflow: hidden; }
+/* Full screen: the top bar would cover the back button (iPhone fakes full screen inside the page) */
+html.ar-lock .nav { display: none; }
 .ar-cab.is-full {
   --fs: 14px; --pad-h: 0px;
   position: fixed; inset: 0; z-index: 9999; width: auto; min-width: 0; margin: 0; top: 0; gap: 14px;
